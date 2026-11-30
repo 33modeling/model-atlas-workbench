@@ -30,3 +30,7 @@ python3 -m unittest discover -s workbench
 Sparx 뷰어 설치 파일 요청은 HTTP 403을 반환했습니다. 바이너리 분석 대상은 Ubuntu Umbrello 23.08.5의 XMI 텍스트 추출기 xmi2pot5입니다. REA 6.8과 Ghidra 12.1.4에서 프로시저 213개를 식별했습니다. 별도 Ghidra 12.2 패스에서는 함수 211개와 QXmlStreamReader, attributes 심볼을 확인했습니다. 이 결과는 XML 속성 처리 경로에 대한 증거입니다. QEA 리더는 실제 SQLite 모델로 별도 검증했습니다. 분석 기록과 스크립트는 [evidence](workbench/evidence)에 있습니다.
 
 실물 검사에 사용한 [공개 ClassDiagram.qea](https://github.com/KomorXD/BrainScan/blob/4c5c5b3c6367db662c61de5b7d6a6cd3b9823188/Artifacts/ClassDiagram.qea)의 SHA-256은 `8de576eedaf616d77ada9f9ccee9d0428f88db436ebecc857679a790069b6ef7`입니다. 모델 요소 40개, 연결 24개, 다이어그램 1개, 배치 레코드 22개를 확인했습니다. 별도 회귀 검사로 방향, HTML 이스케이프, 연결 없는 요구사항, 원본 보존을 검사했습니다. 한국어 창은 Xvfb에서 표시를 확인했습니다. 호스트의 ECM 개발 패키지가 없어 상속한 C++ 편집기 빌드는 검증하지 못했습니다.
+
+## 웹에서 모델 열기
+
+[33modeling 모델 아틀라스](https://33modeling.pages.dev/model-atlas-workbench/)에서 QEA를 선택합니다. 검색하거나 연결 대상을 눌러 이동하고 이름을 수정한 뒤 사본을 다운로드합니다. SQLite 엔진 sql.js 1.17.0은 브라우저 안에서 동작합니다. 예제는 관계 탐색용 최소 SQLite 스키마입니다. EA에서 다시 사용할 모델은 실제 QEA를 열어 시작하세요.
