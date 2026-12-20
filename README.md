@@ -1,5 +1,7 @@
 # Model Atlas Workbench
 
+> **에이전트 작업 안내** · 수정 전 [AGENTS.md](./AGENTS.md)를 먼저 읽고 작업할 하위 폴더의 지침도 확인하세요. 자동으로 읽지 않는 도구에서는 첫 요청에 `저장소 루트의 AGENTS.md와 작업 경로의 하위 지침을 먼저 읽고 진행해.`를 덧붙이세요.
+
 Umbrello의 UML 편집기와 EA 모델을 읽는 한국어 추적 도구를 함께 제공합니다. Ubuntu에서는 Python 3와 python3-tk를 설치한 뒤 저장소에서 실행하세요.
 
 ```sh
