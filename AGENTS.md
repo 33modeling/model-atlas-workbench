@@ -20,6 +20,33 @@ Model Atlas Workbench — Umbrello의 UML 편집기와 EA 모델을 읽는 한�
 - `umbrello/model_utils.cpp` · `typeIsFolder`, `typeIsRootView`, `typeIsContainer`, `typeIsAllowedInDiagram`
 - 상태·저장 — `umbrello/optionstate.cpp` · `setOptionState`, `OptionState`, `GeneralState`, `ClassState`
 
+## 신경망 모델 화면과 함께 묶은 오픈 소스
+
+`web/index.html`의 `#network` 화면이다. `web/network/entry.js`가 화면을 바꾸고, 처음 열 때 `network.js`를 받는다. 형식마다 필요한 코드(`web/network/netron/`)는 그 형식의 파일을 열 때만 받는다.
+
+| 쓴 것 | 원본 | 라이선스 |
+|---|---|---|
+| `web/network/netron/` | [Netron](https://github.com/lutzroeder/netron) 9.4.2 `a85e6a03a1746494e54e898c96bd6aa1ffae7ced`의 형식 여섯 가지 | MIT |
+| `web/network/netron/dagre.js` | Netron이 고쳐 쓴 [dagre](https://github.com/dagrejs/dagre), [graphlib](https://github.com/dagrejs/graphlib) | MIT |
+| `web/network/examples/` | `workbench/netron/make_examples.py`가 난수로 만든 모델 | 이 저장소 |
+
+- 고칠 곳: 파일 읽기와 값 셈 `reader.js`, 워커 `worker.js`, 화면 `network.js`, 그림 `graph.js`, 우리말 이름 `words.js`, 견주기 `compare.js`, 과제 `tasks.js`, 모양 `network.css`.
+- `web/network/netron/`은 만들어진 파일이다. 고칠 때는 `workbench/netron/build.mjs`의 `patches`를 고치고 다시 묶는다.
+  ```sh
+  git clone https://github.com/lutzroeder/netron <폴더>
+  cd workbench/netron && npm ci --ignore-scripts && node build.mjs <폴더>
+  ```
+  원본의 화면, 사용 통계(`base.Telemetry`), 새 판 확인, 쿠키 동의, `mlir-metadata.json`처럼 여기서 쓰지 않는 자료는 넣지 않는다.
+- 검사: `cd workbench/netron && npm test`. 예제의 층 수, 매개변수 수, 용량, 값 통계를 파이썬으로 센 `test/expected.json`과 견주고, 깨진 파일, 나뉜 파일, 2GB가 넘는 파일을 열어 본다. `npm run test:page`는 웹 서버 없이 `web/`을 크롬으로 열어 폭 390과 1280에서 끝까지 눌러 본다(`CHROME_PATH`, 다른 폴더를 볼 때는 `SITE`).
+- 예제를 바꾸면 `make_examples.py`를 두 번(두 번째는 `torch`) 돌리고 `expected.json`과 `tasks.js`의 답을 함께 고친다. `test/tasks.test.mjs`가 답을 다시 센다.
+- 틀리기 쉬운 곳
+  - 선은 netron의 `Value.name`이 같은 것끼리 잇는다. TFLite의 이름 뒤에는 줄바꿈과 번호가 붙으므로 잇기 전에 다듬으면 선이 끊어진다.
+  - GGUF에는 연결이 없다. netron이 구조 이름에 맞춰 이은 순서이므로 화면에서도 그렇게 밝힌다.
+  - 계산 그림에 하나만 적힌 실수, 모양과 자리 번호는 매개변수로 세지 않는다. 함께 쓰는 가중치는 한 번만 센다(`reader.js`의 `learned`, `addTensor`).
+  - PyTorch 파일은 netron의 파이썬 흉내(`python.js`)로 값만 읽는다. 파일 속 프로그램을 실행하는 길을 만들지 않는다.
+  - ‘편집 화면으로 보내기’는 `web/app.js`의 `openModel`과 `vendor/sql-asm.js`의 `initSqlJs`를 부른다. 두 이름을 바꾸면 `network.js`의 `qea`, `send`도 고친다.
+  - 허브는 `web/index.html`에 학습 단원을 덧붙인다. `entry.js`는 단원 `course-extension-unit`, `course-extension-unit-2`, `core-practice-unit`이 있을 때만 예제로 가는 길을 붙인다.
+
 ## 함께 추적할 참조
 
 - `web/index.html`에서 참조하는 경로 · `web/style.css`, `web/app.js`.

@@ -1,0 +1,14 @@
+{
+  "name": "model-atlas-netron",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:page": "node --test test/page.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "^1.61.1"
+  }
+}
