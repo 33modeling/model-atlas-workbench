@@ -1,1 +1,32 @@
 *{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:#193d46;background:#f4f7f5;margin:0}main{max-width:1080px;margin:auto;padding:28px 5vw}a{color:#13675a}h1{font-size:clamp(28px,5vw,46px);margin:.4em 0}section{background:white;border:1px solid #cedbd5;border-radius:12px;padding:20px;margin:16px 0}button,input,select{font:inherit;padding:6px 10px;max-width:100%}button{background:#185f54;color:white;border:0;border-radius:5px;cursor:pointer}button:disabled{opacity:.5}label,button{margin:4px}li{margin:.3em 0}#screen{background:#101820;color:white;min-height:180px;overflow:auto}#screen div{white-space:pre;font:14px monospace}canvas{max-width:100%}output{display:block;font-weight:600}
+
+main > section {overflow-wrap:anywhere}
+main > section :is(input,select,button) {min-height:44px}
+#trace {border-block:1px solid #cedbd5;padding:8px 0}
+#trace summary {padding:10px 0;min-height:44px;color:#185f54;cursor:pointer;font-weight:700}
+#trace :focus-visible {outline:3px solid #a45107;outline-offset:2px}
+#trace :is(button,select,label) {margin:0}
+#trace button {min-width:44px}
+#trace button:hover {background:#0d473e;color:#fff}
+#trace p {font-size:14px;line-height:1.5;color:#435f65;margin:10px 0;word-break:keep-all}
+.trace-head,#traceTools {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.trace-head {justify-content:space-between}
+.trace-head label {max-width:100%}
+.trace-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,32%);gap:16px}
+.trace-layout h3 {font-size:17px;margin:0 0 8px}
+#traceList {display:grid;gap:8px;max-height:360px;overflow:auto;padding:5px}
+#traceList button {text-align:left;background:#e1f4eb;color:#13554a;overflow-wrap:anywhere}
+#traceStage {width:100%;height:clamp(275px,42vh,380px);border-radius:10px;overflow:hidden;background:#102e37}
+#traceTools {margin-top:10px}
+#traceTools[hidden] {display:none}
+#trace .trace-about {margin:0}
+.trace-about a {display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:760px){
+  .trace-layout {grid-template-columns:minmax(0,1fr);gap:4px}
+  #traceList {max-height:260px}
+  main > section {padding:14px}
+}
+#traceStage {position:relative}
+#traceLabels {position:absolute;inset:0;pointer-events:none}
+#traceLabels span {position:absolute;left:0;top:0;padding:2px 7px;border-radius:5px;background:#133e45ed;color:#a6ffdf;max-width:80%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px;font-weight:600}
+#traceLabels span:first-child {background:#563416f5;color:#ffe0b0}

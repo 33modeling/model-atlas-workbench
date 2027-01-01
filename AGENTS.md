@@ -78,3 +78,10 @@ Model Atlas Workbench — Umbrello의 UML 편집기와 EA 모델을 읽는 한�
 - 원본이나 생성 경로가 바뀌면 이 문서의 해당 경로와 검증 방법을 갱신한다. 실행 명령은 작업 위치와 통과 기준을 함께 적고 배포 단계가 있으면 반영 대상까지 확인한다.
 - 새 저장소를 만들면 그 코드와 설정을 조사해 첫 커밋에 루트 `AGENTS.md`를 포함한다. 목적, 편집 원본과 생성물, 검증한 명령과 통과 기준, 해당하는 배포 절차를 적고 첫 푸시 후 원격 파일을 확인한다.
 <!-- guide-maintenance:end -->
+
+## 함께 묶은 오픈 소스
+
+[3D Force Graph 1.82.0](https://github.com/vasturiano/3d-force-graph) · MIT. EA의 ‘입체 연결 보기’는 `web/app.js`와 `web/style.css`를 고친다. `t_connector.Direction`이 있으면 명시한 단방향만 쓰고, 열이 없는 예제와 신경망 변환본은 시작 요소에서 끝 요소로 읽는다. 같은 이름, 순환, 누락된 대상은 요소 번호로 구별한다.
+
+- 저장소 루트에서 빈 임시 폴더에 `npm pack --ignore-scripts 3d-force-graph@1.82.0`을 받아 풀고 `bash workbench/pack-graph.sh <임시폴더>/package`로 다시 묶는다. 배포 파일 수를 유지하기 위해 `web/vendor/sql-asm.js` 뒤에 붙인다. 버전을 바꾸면 스크립트의 버전과 `web/vendor/LICENSE`의 내장 라이브러리 고지도 대조한다.
+- 루트에서 `python3 -B -m unittest discover -s workbench`, `workbench/netron`에서 `npm test`와 `/home/kms/dev/oss-links/tools/slot.sh npm run test:page`를 실행한다. 같은 폴더에서 `WIDTH=390 /home/kms/dev/oss-links/tools/slot.sh node test/trace.mjs`를 폭 820과 1280에서도 실행한다. 회전, 선택, 분기, 이름 변경, 신경망 전송이 모두 통과하면 `web/`이 배포본이다.
